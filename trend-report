@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招商鹰眼 · 趋势小报</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif; background: #f0f2f5; color: #333; line-height: 1.6; }
+        .header { background: linear-gradient(135deg, #E3101E 0%, #C40E1A 100%); padding: 24px 32px; color: white; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .header-title { font-size: 24px; font-weight: 600; }
+        .header-badge { background: rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 20px; font-size: 14px; }
+        .header-stats { display: flex; gap: 32px; font-size: 14px; }
+        .main { max-width: 1400px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .full-width { grid-column: 1 / -1; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; }
+        .card-header { padding: 20px 24px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 12px; }
+        .card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .card-title { font-size: 17px; font-weight: 600; color: #262626; margin-bottom: 4px; }
+        .card-subtitle { font-size: 13px; color: #8c8c8c; }
+        .card-body { padding: 20px 24px; }
+        .trend-module .card-icon { background: #FFF2E8; }
+        .trend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .trend-item { background: #fafafa; border-radius: 10px; padding: 16px; border-left: 4px solid #FF6B35; }
+        .trend-source { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #8c8c8c; margin-bottom: 10px; }
+        .trend-source-tag { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+        .trend-source-tag.xhs { background: #FF2442; color: white; }
+        .trend-source-tag.wx { background: #07C160; color: white; }
+        .trend-source-tag.dy { background: #000; color: white; }
+        .trend-source-tag.tb { background: #FF5000; color: white; }
+        .trend-content { font-size: 14px; color: #262626; line-height: 1.6; margin-bottom: 10px; }
+        .trend-highlight { display: inline-flex; align-items: center; gap: 4px; background: #FFF2E8; color: #FA541C; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+        .hot-module .card-icon { background: #E6F7FF; }
+        .product-table { width: 100%; border-collapse: collapse; }
+        .product-table th { text-align: left; padding: 12px 8px; font-size: 12px; color: #8c8c8c; font-weight: 500; border-bottom: 1px solid #f0f0f0; }
+        .product-table td { padding: 16px 8px; border-bottom: 1px solid #f5f5f5; vertical-align: middle; }
+        .product-info { display: flex; align-items: center; gap: 12px; }
+        .product-img { width: 56px; height: 56px; border-radius: 8px; background: #f0f0f0; }
+        .product-name { font-size: 14px; color: #262626; font-weight: 500; margin-bottom: 6px; }
+        .product-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .product-tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #f5f5f5; color: #666; }
+        .price-cell { font-size: 15px; font-weight: 600; color: #E3101E; }
+        .growth-cell { display: flex; align-items: center; gap: 4px; color: #52C41A; font-weight: 600; font-size: 14px; }
+        .action-btn { padding: 6px 16px; border: 1px solid #E3101E; background: white; color: #E3101E; border-radius: 6px; font-size: 13px; cursor: pointer; }
+        .blue-module .card-icon { background: #F6FFED; }
+        .blue-item { background: linear-gradient(135deg, #F6FFED 0%, #ffffff 60%); border: 1px solid #D9F7BE; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+        .blue-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+        .blue-keyword { font-size: 16px; font-weight: 600; color: #262626; }
+        .blue-value { font-size: 24px; font-weight: 700; color: #52C41A; }
+        .blue-level { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: #52C41A; color: white; margin-left: 8px; }
+        .blue-stats { display: flex; gap: 24px; padding: 12px 0; border-top: 1px dashed #D9F7BE; border-bottom: 1px dashed #D9F7BE; margin-bottom: 16px; }
+        .blue-stat-label { font-size: 12px; color: #8c8c8c; }
+        .blue-stat-value { font-size: 15px; font-weight: 600; color: #262626; }
+        .suggestion-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .suggestion-item { padding: 10px; border-radius: 6px; font-size: 12px; text-align: center; }
+        .suggestion-item.price { background: #FFF2E8; color: #FA8C16; }
+        .suggestion-item.style { background: #E6F7FF; color: #1890FF; }
+        .suggestion-item.material { background: #FFF0F6; color: #EB2F96; }
+        .suggestion-item.feature { background: #F6FFED; color: #52C41A; }
+        .footer { max-width: 1400px; margin: 0 auto; padding: 0 24px 32px; display: flex; justify-content: space-between; align-items: center; }
+        .footer-btn { padding: 12px 24px; border-radius: 8px; font-size: 14px; cursor: pointer; border: none; }
+        .footer-btn.secondary { background: white; border: 1px solid #d9d9d9; color: #595959; }
+        .footer-btn.primary { background: #E3101E; color: white; font-weight: 500; }
+        .section-tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; margin-left: 12px; }
+        .tag-hot { background: #FFF2E8; color: #FA541C; }
+        .tag-new { background: #E6F7FF; color: #1890FF; }
+        .tag-blue { background: #F6FFED; color: #52C41A; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-top">
+            <div class="header-title">📊 招商鹰眼 · 本周趋势小报</div>
+            <div class="header-badge">宠物雨衣品类 · 7.8-7.14</div>
+        </div>
+        <div class="header-stats">
+            <span>🔥 6条行业新趋势</span>
+            <span>📈 12个竞对热品</span>
+            <span>🌊 5个蓝海机会</span>
+        </div>
+    </div>
+    <div class="main">
+        <div class="card full-width trend-module">
+            <div class="card-header">
+                <div class="card-icon">🔥</div>
+                <div>
+                    <div class="card-title">趋势雷达 <span class="section-tag tag-hot">本周6条新动态</span></div>
+                    <div class="card-subtitle">全网扫描行业新鲜事，捕捉消费风向变化</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="trend-grid">
+                    <div class="trend-item">
+                        <div class="trend-source"><span class="trend-source-tag xhs">小红书</span><span>热度周涨340%</span></div>
+                        <div class="trend-content">「透明雨衣穿搭」成宠物摄影新晋流量密码，笔记平均点赞从200+飙升至800+</div>
+                        <span class="trend-highlight">🔥 爆发性增长</span>
+                    </div>
+                    <div class="trend-item">
+                        <div class="trend-source"><span class="trend-source-tag wx">公众号</span><span>10w+阅读</span></div>
+                        <div class="trend-content">梅雨季延长带动功能性宠物用品搜索量激增，"防水+透气"成为核心选购关键词</div>
+                        <span class="trend-highlight">📈 需求增长</span>
+                    </div>
+                    <div class="trend-item">
+                        <div class="trend-source"><span class="trend-source-tag dy">抖音</span><span>播放500w+</span></div>
+                        <div class="trend-content">宠物博主实测不同价位雨衣防水性能，百元内国产产品性价比获好评</div>
+                        <span class="trend-highlight">💡 测评种草</span>
+                    </div>
+                    <div class="trend-item">
+                        <div class="trend-source"><span class="trend-source-tag tb">淘宝</span><span>搜索量↑156%</span></div>
+                        <div class="trend-content">"夜间遛狗安全"话题升温，带反光条/LED灯的宠物雨衣搜索量翻倍</div>
+                        <span class="trend-highlight">🌙 夜间场景</span>
+                    </div>
+                    <div class="trend-item">
+                        <div class="trend-source"><span class="trend-source-tag xhs">小红书</span><span>话题浏览200w+</span></div>
+                        <div class="trend-content">柯基、法斗等短腿犬种主人吐槽常规雨衣不合身，"短腿专用版型"成高频搜索词</div>
+                        <span class="trend-highlight">🐕 品种细分</span>
+                    </div>
+                    <div class="trend-item">
+                        <div class="trend-source"><span class="trend-source-tag tb">淘宝</span><span>新品上架+89%</span></div>
+                        <div class="trend-content">环保材质（EVA/可降解）宠物雨衣上新数量激增，"环保养宠"理念影响购买决策</div>
+                        <span class="trend-highlight">♻️ 环保趋势</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card hot-module">
+            <div class="card-header">
+                <div class="card-icon">📈</div>
+                <div>
+                    <div class="card-title">竞对热品榜 <span class="section-tag tag-new">12个高增长商品</span></div>
+                    <div class="card-subtitle">监控竞对平台高增长/上新商品，给商品维度数据参考</div>
+                </div>
+            </div>
+            <div class="card-body" style="padding: 0;">
+                <table class="product-table">
+                    <thead><tr><th style="padding-left: 24px;">商品信息</th><th>价格</th><th>增速</th><th>月销量</th><th>操作</th></tr></thead>
+                    <tbody>
+                        <tr><td style="padding-left: 24px;"><div class="product-info"><div class="product-img"></div><div><div class="product-name">小狗狗雨衣四脚防水全包泰迪柯基透明雨披</div><div class="product-tags"><span class="product-tag">🍑 淘宝</span><span class="product-tag">四脚全包</span></div></div></div></td><td class="price-cell">¥38.9</td><td class="growth-cell">↑ 267%</td><td>3,240件</td><td><button class="action-btn">引进</button></td></tr>
+                        <tr><td style="padding-left: 24px;"><div class="product-info"><div class="product-img"></div><div><div class="product-name">宠物雨衣斗篷式柴犬柯基边牧中大型犬防水透气反光条雨披</div><div class="product-tags"><span class="product-tag">🐱 天猫</span><span class="product-tag">斗篷式</span></div></div></div></td><td class="price-cell">¥68.0</td><td class="growth-cell">↑ 189%</td><td>2,180件</td><td><button class="action-btn">引进</button></td></tr>
+                        <tr><td style="padding-left: 24px;"><div class="product-info"><div class="product-img"></div><div><div class="product-name">狗狗雨衣夜间反光条设计安全出行中小型犬防水雨披</div><div class="product-tags"><span class="product-tag">🎵 抖音</span><span class="product-tag">夜间反光</span></div></div></div></td><td class="price-cell">¥45.0</td><td class="growth-cell">↑ 156%</td><td>4,560件</td><td><button class="action-btn">引进</button></td></tr>
+                        <tr><td style="padding-left: 24px;"><div class="product-info"><div class="product-img"></div><div><div class="product-name">柯基专用短款雨衣防水护肚英国短腿犬种定制版型宠物雨披</div><div class="product-tags"><span class="product-tag">🍑 淘宝</span><span class="product-tag">柯基专用</span></div></div></div></td><td class="price-cell">¥52.0</td><td class="growth-cell">↑ 134%</td><td>1,890件</td><td><button class="action-btn">引进</button></td></tr>
+                        <tr><td style="padding-left: 24px;"><div class="product-info"><div class="product-img"></div><div><div class="product-name">EVA环保材质透明宠物雨衣小型犬防水雨披可折叠便携收纳</div><div class="product-tags"><span class="product-tag">🐱 天猫</span><span class="product-tag">环保EVA</span></div></div></div></td><td class="price-cell">¥35.8</td><td class="growth-cell">↑ 98%</td><td>5,230件</td><td><button class="action-btn">引进</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card blue-module">
+            <div class="card-header">
+                <div class="card-icon">🌊</div>
+                <div>
+                    <div class="card-title">蓝海机会 <span class="section-tag tag-blue">5个高潜搜索词</span></div>
+                    <div class="card-subtitle">基于蓝海值（搜索人数/曝光商品数）识别供给缺口</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="blue-item">
+                    <div class="blue-header"><div class="blue-keyword">"柯基专用雨衣 短腿版型"<span class="blue-level">高潜</span></div><div class="blue-value">8.7</div></div>
+                    <div class="blue-stats"><div class="blue-stat"><div class="blue-stat-label">周搜索人数</div><div class="blue-stat-value">3,240人</div></div><div class="blue-stat"><div class="blue-stat-label">曝光商品数</div><div class="blue-stat-value">372个</div></div><div class="blue-stat"><div class="blue-stat-label">京东在售</div><div class="blue-stat-value">47个</div></div><div class="blue-stat"><div class="blue-stat-label">缺口商品数</div><div class="blue-stat-value" style="color: #E3101E;">约325个</div></div></div>
+                    <div style="background: white; border-radius: 8px; padding: 16px;"><div style="font-size: 12px; color: #8c8c8c; margin-bottom: 12px;">💡 竞对热销特征（引品参考）</div><div class="suggestion-grid"><div class="suggestion-item price">¥35-60价格带</div><div class="suggestion-item style">短腿版型设计</div><div class="suggestion-item material">透气网眼内衬</div><div class="suggestion-item feature">护肚防着凉</div></div></div>
+                </div>
+                <div class="blue-item">
+                    <div class="blue-header"><div class="blue-keyword">"大型犬雨衣 金毛/拉布拉多"<span class="blue-level">高潜</span></div><div class="blue-value">6.2</div></div>
+                    <div class="blue-stats"><div class="blue-stat"><div class="blue-stat-label">周搜索人数</div><div class="blue-stat-value">5,680人</div></div><div class="blue-stat"><div class="blue-stat-label">曝光商品数</div><div class="blue-stat-value">916个</div></div><div class="blue-stat"><div class="blue-stat-label">京东在售</div><div class="blue-stat-value">128个</div></div><div class="blue-stat"><div class="blue-stat-label">缺口商品数</div><div class="blue-stat-value" style="color: #E3101E;">约788个</div></div></div>
+                    <div style="background: white; border-radius: 8px; padding: 16px;"><div style="font-size: 12px; color: #8c8c8c; margin-bottom: 12px;">💡 竞对热销特征（引品参考）</div><div class="suggestion-grid"><div class="suggestion-item price">¥80-150价格带</div><div class="suggestion-item style">全覆盖斗篷式</div><div class="suggestion-item material">加厚防水面料</div><div class="suggestion-item feature">可调节腰围</div></div></div>
+                </div>
+                <div class="blue-item">
+                    <div class="blue-header"><div class="blue-keyword">"透明雨衣 宠物拍照用"<span class="blue-level">超高潜</span></div><div class="blue-value">12.3</div></div>
+                    <div class="blue-stats"><div class="blue-stat"><div class="blue-stat-label">周搜索人数</div><div class="blue-stat-value">2,150人</div></div><div class="blue-stat"><div class="blue-stat-label">曝光商品数</div><div class="blue-stat-value">175个</div></div><div class="blue-stat"><div class="blue-stat-label">京东在售</div><div class="blue-stat-value">23个</div></div><div class="blue-stat"><div class="blue-stat-label">缺口商品数</div><div class="blue-stat-value" style="color: #E3101E;">约152个</div></div></div>
+                    <div style="background: white; border-radius: 8px; padding: 16px;"><div style="font-size: 12px; color: #8c8c8c; margin-bottom: 12px;">💡 竞对热销特征（引品参考）</div><div class="suggestion-grid"><div class="suggestion-item price">¥25-45价格带</div><div class="suggestion-item style">全透明/半透明</div><div class="suggestion-item material">EVA环保材质</div><div class="suggestion-item feature">帽檐可拆卸</div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <div style="font-size: 14px; color: #8c8c8c;">已选择 <strong style="color: #E3101E; font-size: 18px;">0</strong> 个商品引进</div>
+        <div style="display: flex; gap: 12px;">
+            <button class="footer-btn secondary">📤 导出招商清单</button>
+            <button class="footer-btn primary">✓ 确认并生成招商任务</button>
+        </div>
+    </div>
+</body>
+</html>
